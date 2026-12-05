@@ -21,11 +21,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/medo-gamer/md.m1.css?v=4"><link rel="stylesheet" href="/medo-gamer/app.m1.css?v=4">
+<link rel="stylesheet" href="/medo-gamer/md.m1.css?v=5"><link rel="stylesheet" href="/medo-gamer/app.m1.css?v=5">
 </head>
 <body>
 <div id="root"></div>
-<script src="/medo-gamer/app.m1.js?v=4"></script>
+<script src="/medo-gamer/app.m1.js?v=5"></script>
 <script>(function(){function init(){var h=document.querySelector('.an-head'),i=h&&h.querySelector('.an-head-in'),n=h&&h.querySelector('.an-nav');if(!i||!n)return;if(h.querySelector('.an-burger'))return;var b=document.createElement('button');b.type='button';b.className='an-burger';b.setAttribute('aria-label','القائمة');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span><span></span><span></span>';i.insertBefore(b,n);function set(o){h.classList.toggle('an-open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('an-open'))});n.addEventListener('click',function(){setTimeout(function(){set(false)},0)});document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})}
 var t=setInterval(init,300);setTimeout(function(){clearInterval(t)},15000);new MutationObserver(init).observe(document.body,{childList:true,subtree:true});init()})();</script>
 
