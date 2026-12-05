@@ -1,19 +1,31 @@
-/* Medo Gamer - homepage grouping (games / apps / accounts) */
+/* Medo Gamer - homepage grouping + featured/logo touch-ups */
 (function () {
   var GROUPS = [
     { t: 'ألعاب وشحن', n: ['شحن ببجي موبايل','شحن فري فاير','بطاقات روبلوكس','موبايل ليجند','شحن efootball','شحن لعبه براول ستار','شحن لعبه FC 2026 فيفا','بطاقات بلايستيشن','بطاقات فالورانت','بطاقات EA','بطاقات يلا لودو','بطاقات جواكر'] },
     { t: 'تطبيقات واشتراكات', n: ['حسابات نتفليكس','اشتراكات ChatGPT','اشتراكات Spotify','شحن كوينز تيك توك','توثيق المنصات','ترويج التيك توك','باقات فودافون','بطاقات أبل','بطاقات جوجل بلاي','بطاقات هواوي','بطاقات Xbox','رازر جولد'] }
   ];
-  var css = '.mg-gh{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--card),#0f1722);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:800;color:#eaf2ff;margin:8px 0 2px}.mg-gh:before{content:"";width:5px;height:22px;border-radius:3px;background:var(--blue);flex:none}';
+  var LOGO = '<svg viewBox="0 0 300 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+    + '<defs><linearGradient id="mgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a2e"/><stop offset="1" stop-color="#050b14"/></linearGradient>'
+    + '<linearGradient id="mggold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="0.55" stop-color="#e9bb56"/><stop offset="1" stop-color="#b8862a"/></linearGradient>'
+    + '<filter id="mgglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+    + '<rect width="300" height="180" fill="url(#mgbg)"/>'
+    + '<circle cx="150" cy="68" r="54" fill="none" stroke="#2f8cff" stroke-width="2" opacity="0.6" filter="url(#mgglow)"/>'
+    + '<text x="150" y="86" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="900" font-size="50" fill="url(#mggold)" filter="url(#mgglow)">MG</text>'
+    + '<text x="150" y="130" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="800" font-size="22" fill="#eaf3ff">MEDO GAMER</text>'
+    + '<text x="150" y="152" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="700" font-size="10" fill="#7fb6ff" letter-spacing="3">GAMING COMMUNITY</text>'
+    + '</svg>';
+  var css = '.mg-gh{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--card),#0f1722);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:800;color:#eaf2ff;margin:8px 0 2px}.mg-gh:before{content:"";width:5px;height:22px;border-radius:3px;background:var(--blue);flex:none}.an-art.wa svg{display:block;width:100%;height:100%}';
   function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
-  function apply() {
+  function cards(sel) { return [].slice.call(document.querySelectorAll(sel)); }
+
+  function group() {
     var grid = document.querySelector('.an-grid.c');
     if (!grid || grid.getAttribute('data-mg') === '1') return;
-    var cards = [].slice.call(grid.querySelectorAll('.an-ccard'));
-    if (cards.length < 10) return;
+    var list = cards('.an-grid.c .an-ccard');
+    if (list.length < 10) return;
     grid.setAttribute('data-mg', '1');
     var map = {}, sell = [];
-    cards.forEach(function (c) { var t = norm(c.textContent); if (t.indexOf('اعرض حسابك') >= 0) sell.push(c); else map[t] = c; });
+    list.forEach(function (c) { var t = norm(c.textContent); if (t.indexOf('اعرض حسابك') >= 0) sell.push(c); else map[t] = c; });
     var frag = document.createDocumentFragment();
     function head(t) { var d = document.createElement('div'); d.className = 'mg-gh'; d.textContent = t; return d; }
     GROUPS.forEach(function (g) {
@@ -25,22 +37,40 @@
     var rest = Object.keys(map);
     if (rest.length) { frag.appendChild(head('أقسام تانية')); rest.forEach(function (k) { frag.appendChild(map[k]); }); }
     grid.appendChild(frag);
-    [].slice.call(document.querySelectorAll('h2.an-sec')).forEach(function (h) {
-      if (norm(h.textContent).indexOf('التصنيفات') === 0) h.style.display = 'none';
-    });
-    [].slice.call(document.querySelectorAll('.an-ticker')).forEach(function (t) { t.style.display = 'none'; });
-    [].slice.call(document.querySelectorAll('section.an-page')).forEach(function (sec) {
+    cards('h2.an-sec').forEach(function (h) { if (norm(h.textContent).indexOf('التصنيفات') === 0) h.style.display = 'none'; });
+    cards('.an-ticker').forEach(function (t) { t.style.display = 'none'; });
+    cards('section.an-page').forEach(function (sec) {
       var p = sec.querySelector('.an-grid.p');
       if (p && p.children.length >= 20) sec.style.display = 'none';
     });
   }
+
+  function decorate() {
+    var feat = document.querySelector('.an-feat');
+    if (!feat) return;
+    var ff = cards('button.an-ccard').filter(function (b) { return norm(b.textContent).indexOf('شحن فري فاير') >= 0; })[0];
+    var hw = cards('.an-feat .an-fcard').filter(function (c) { return norm(c.textContent).indexOf('هواوي') >= 0; })[0];
+    if (hw && ff && hw.getAttribute('data-ff') !== '1') {
+      hw.setAttribute('data-ff', '1');
+      var im = hw.querySelector('img'), fim = ff.querySelector('img');
+      if (im && fim && fim.getAttribute('src')) { im.setAttribute('src', fim.getAttribute('src')); im.setAttribute('alt', 'Free Fire'); }
+      var h3 = hw.querySelector('h3'); if (h3) h3.textContent = 'شحن فري فاير';
+      var p = hw.querySelector('p'); if (p) p.textContent = 'جواهر وشدات لحسابك في دقايق';
+      var b = hw.querySelector('button'); if (b) b.textContent = 'اشحن الآن ←';
+      hw.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); ff.click(); }, true);
+    }
+    var art = feat.querySelector('.an-art.wa');
+    if (art && art.getAttribute('data-logo') !== '1') { art.setAttribute('data-logo', '1'); art.innerHTML = LOGO; }
+  }
+
   function boot() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    apply();
+    var run = function () { group(); decorate(); };
+    run();
     var t = null;
     new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = null; apply(); }, 120);
+      t = setTimeout(function () { t = null; run(); }, 150);
     }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
