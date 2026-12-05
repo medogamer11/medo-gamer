@@ -25,6 +25,10 @@
     var rest = Object.keys(map);
     if (rest.length) { frag.appendChild(head('أقسام تانية')); rest.forEach(function (k) { frag.appendChild(map[k]); }); }
     grid.appendChild(frag);
+    [].slice.call(document.querySelectorAll('h2.an-sec')).forEach(function (h) {
+      if (norm(h.textContent).indexOf('التصنيفات') === 0) h.style.display = 'none';
+    });
+    [].slice.call(document.querySelectorAll('.an-ticker')).forEach(function (t) { t.style.display = 'none'; });
     [].slice.call(document.querySelectorAll('section.an-page')).forEach(function (sec) {
       var p = sec.querySelector('.an-grid.p');
       if (p && p.children.length >= 20) sec.style.display = 'none';
