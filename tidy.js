@@ -1,8 +1,8 @@
 /* Medo Gamer - homepage grouping (games / apps / accounts) */
 (function () {
   var GROUPS = [
-    { t: 'ألعاب وشحن', n: ['شحن ببجي موبايل','شحن فري فاير','بطاقات روبلوكس','موبايل ليجند','شحن efootball','شحن لعبه براول ستار','شحن لعبه FC 2026 فيفا','بطاقات بلايستيشن','بطاقات Xbox','بطاقات فالورانت','بطاقات EA','بطاقات يلا لودو','بطاقات جواكر','رازر جولد'] },
-    { t: 'تطبيقات واشتراكات', n: ['حسابات نتفليكس','اشتراكات ChatGPT','اشتراكات Spotify','شحن كوينز تيك توك','توثيق المنصات','ترويج التيك توك','باقات فودافون','بطاقات أبل','بطاقات جوجل بلاي','بطاقات هواوي'] }
+    { t: 'ألعاب وشحن', n: ['شحن ببجي موبايل','شحن فري فاير','بطاقات روبلوكس','موبايل ليجند','شحن efootball','شحن لعبه براول ستار','شحن لعبه FC 2026 فيفا','بطاقات بلايستيشن','بطاقات فالورانت','بطاقات EA','بطاقات يلا لودو','بطاقات جواكر'] },
+    { t: 'تطبيقات واشتراكات', n: ['حسابات نتفليكس','اشتراكات ChatGPT','اشتراكات Spotify','شحن كوينز تيك توك','توثيق المنصات','ترويج التيك توك','باقات فودافون','بطاقات أبل','بطاقات جوجل بلاي','بطاقات هواوي','بطاقات Xbox','رازر جولد'] }
   ];
   var css = '.mg-gh{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--card),#0f1722);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:800;color:#eaf2ff;margin:8px 0 2px}.mg-gh:before{content:"";width:5px;height:22px;border-radius:3px;background:var(--blue);flex:none}';
   function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
