@@ -4,17 +4,21 @@
     { t: 'ألعاب وشحن', n: ['شحن ببجي موبايل','شحن فري فاير','بطاقات روبلوكس','موبايل ليجند','شحن efootball','شحن لعبه براول ستار','شحن لعبه FC 2026 فيفا','بطاقات بلايستيشن','بطاقات فالورانت','بطاقات EA','بطاقات يلا لودو','بطاقات جواكر'] },
     { t: 'تطبيقات واشتراكات', n: ['حسابات نتفليكس','اشتراكات ChatGPT','اشتراكات Spotify','شحن كوينز تيك توك','توثيق المنصات','ترويج التيك توك','باقات فودافون','بطاقات أبل','بطاقات جوجل بلاي','بطاقات هواوي','بطاقات Xbox','رازر جولد'] }
   ];
-  var LOGO = '<svg viewBox="0 0 300 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
-    + '<defs><linearGradient id="mgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a2e"/><stop offset="1" stop-color="#050b14"/></linearGradient>'
-    + '<linearGradient id="mggold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="0.55" stop-color="#e9bb56"/><stop offset="1" stop-color="#b8862a"/></linearGradient>'
-    + '<filter id="mgglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
-    + '<rect width="300" height="180" fill="url(#mgbg)"/>'
-    + '<circle cx="150" cy="68" r="54" fill="none" stroke="#2f8cff" stroke-width="2" opacity="0.6" filter="url(#mgglow)"/>'
-    + '<text x="150" y="86" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="900" font-size="50" fill="url(#mggold)" filter="url(#mgglow)">MG</text>'
-    + '<text x="150" y="130" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="800" font-size="22" fill="#eaf3ff">MEDO GAMER</text>'
-    + '<text x="150" y="152" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="700" font-size="10" fill="#7fb6ff" letter-spacing="3">GAMING COMMUNITY</text>'
+  var LOGO = '<svg viewBox="0 0 320 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="display:block">'
+    + '<defs><radialGradient id="mgbg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#10305e"/><stop offset="0.6" stop-color="#08162b"/><stop offset="1" stop-color="#040913"/></radialGradient>'
+    + '<linearGradient id="mggold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.5" stop-color="#f0c35e"/><stop offset="1" stop-color="#b8862a"/></linearGradient>'
+    + '<linearGradient id="mgring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd0ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient>'
+    + '<filter id="mgglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+    + '<rect width="320" height="200" fill="url(#mgbg)"/>'
+    + '<path d="M0 150 L70 150 L90 170 L320 170" fill="none" stroke="#2f8cff" stroke-width="1" opacity="0.25"/>'
+    + '<path d="M320 40 L260 40 L242 22 L0 22" fill="none" stroke="#2f8cff" stroke-width="1" opacity="0.25"/>'
+    + '<polygon points="160,14 202,38 202,86 160,110 118,86 118,38" fill="rgba(10,30,60,0.55)" stroke="url(#mgring)" stroke-width="3" stroke-linejoin="round" filter="url(#mgglow)"/>'
+    + '<text x="160" y="77" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="900" font-size="40" fill="url(#mggold)">MG</text>'
+    + '<text x="160" y="142" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="900" font-size="25" fill="#f2f8ff" letter-spacing="2" filter="url(#mgglow)">MEDO GAMER</text>'
+    + '<rect x="60" y="154" width="200" height="2" rx="1" fill="url(#mgring)" opacity="0.9"/>'
+    + '<text x="160" y="177" text-anchor="middle" font-family="Cairo,system-ui,sans-serif" font-weight="700" font-size="10.5" fill="#8cc3ff" letter-spacing="4">GAMING COMMUNITY</text>'
     + '</svg>';
-  var css = '.mg-gh{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--card),#0f1722);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:800;color:#eaf2ff;margin:8px 0 2px}.mg-gh:before{content:"";width:5px;height:22px;border-radius:3px;background:var(--blue);flex:none}.an-art.wa svg{display:block;width:100%;height:100%}';
+  var css = '.mg-gh{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--card),#0f1722);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:19px;font-weight:800;color:#eaf2ff;margin:8px 0 2px}.mg-gh:before{content:"";width:5px;height:22px;border-radius:3px;background:var(--blue);flex:none}.an-feat .an-art.wa{padding:0;background:#040913;border:0;box-shadow:none}.an-feat .an-art.wa:after{display:none}.an-art.wa svg{display:block;width:100%;height:100%}';
   function norm(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
   function cards(sel) { return [].slice.call(document.querySelectorAll(sel)); }
 
