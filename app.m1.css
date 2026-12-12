@@ -9,7 +9,7 @@ body{background:#0b0b0b}
 .md-brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;letter-spacing:0}
 .md-brand strong{font-size:19px;font-weight:900;background:linear-gradient(180deg,#fff3b0,#f2cf5f 55%,#c99b27);-webkit-background-clip:text;background-clip:text;color:transparent}
 .md-brand small{font-size:12px;font-weight:600;color:#cdd6e4}
-.md-hero2 .md-heroimg{width:min(54%,230px);border-radius:30px;box-shadow:0 0 34px rgba(77,141,255,.55),0 20px 50px #1d5ce159;margin-top:22px}
+.md-hero2 .md-heroimg{width:min(73%,312px);border-radius:30px;box-shadow:0 0 34px rgba(77,141,255,.55),0 20px 50px #1d5ce159;margin-top:22px}
 .md-hero2{max-width:1200px;margin:0 auto;text-align:center}
 .md-hero2 .md-herotext{padding-top:14px}
 .md-hero2 .md-points,.md-hero2 .md-hours{text-align:right;max-width:560px;margin-inline:auto}
