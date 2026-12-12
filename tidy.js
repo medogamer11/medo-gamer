@@ -69,7 +69,7 @@
   }
 
   var TK = 'Medo Gamer <b>✦</b> 01557476362 <b>✦</b>';
-  var HIDE_CARDS = ['شحن ببجي موبايل', 'شحن فري فاير', 'بطاقات روبلوكس'];
+  var HIDE_TILES = ['شحن ببجي موبايل', 'شحن فري فاير', 'بطاقات روبلوكس'];
 
   function ticker() {
     var head = document.querySelector('.an-head');
@@ -85,12 +85,12 @@
     if (!document.querySelector('.an-feat')) return;
     var hs = document.querySelectorAll('h1.an-h1.hero, p.an-sub');
     for (var i = 0; i < hs.length; i++) { if (hs[i].style.display !== 'none') hs[i].style.display = 'none'; }
-    var cs = document.querySelectorAll('.an-grid.c .an-ccard');
-    for (var j = 0; j < cs.length; j++) {
-      if (cs[j].style.display === 'none') continue;
-      var t = norm(cs[j].textContent);
-      for (var k = 0; k < HIDE_CARDS.length; k++) {
-        if (t.indexOf(HIDE_CARDS[k]) === 0) { cs[j].style.display = 'none'; break; }
+    var fs = document.querySelectorAll('.an-feat .an-fcard');
+    for (var j = 0; j < fs.length; j++) {
+      if (fs[j].style.display === 'none') continue;
+      var t = norm(fs[j].textContent);
+      for (var k = 0; k < HIDE_TILES.length; k++) {
+        if (t.indexOf(HIDE_TILES[k]) === 0) { fs[j].style.display = 'none'; break; }
       }
     }
   }
