@@ -49,3 +49,5 @@ html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;over
 .an-root .an-back{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;padding:10px 20px;min-height:44px;border-radius:999px;cursor:pointer;color:#fff;font-weight:800;font-size:16px;font-family:inherit;background:linear-gradient(135deg,rgba(77,141,255,.35),rgba(29,92,225,.22));border:1.5px solid rgba(77,141,255,.85);box-shadow:0 0 14px rgba(77,141,255,.5);-webkit-tap-highlight-color:transparent;transition:background .15s,box-shadow .15s,transform .1s}
 .an-root .an-back:hover{background:linear-gradient(135deg,rgba(77,141,255,.55),rgba(29,92,225,.4));box-shadow:0 0 22px rgba(77,141,255,.8)}
 .an-root .an-back:active{transform:scale(.97);box-shadow:0 0 26px rgba(77,141,255,.95)}
+
+.an-field.mg-binding select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;padding:12px;font:inherit;color-scheme:dark}.an-field.mg-binding select:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
